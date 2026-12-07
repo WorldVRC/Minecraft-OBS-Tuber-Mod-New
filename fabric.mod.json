@@ -1,0 +1,23 @@
+{
+	"schemaVersion": 1,
+	"id": "skinavatarlink",
+	"version": "${version}",
+	"name": "Skin Avatar Link",
+	"description": "Sends your worn armor and damage flashes to the Skin Avatar OBS plugin. Read-only and client-side.",
+	"authors": [
+		"You"
+	],
+	"license": "CC0-1.0",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"com.skinavatar.link.SkinAvatarLinkClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~1.21.11",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}
