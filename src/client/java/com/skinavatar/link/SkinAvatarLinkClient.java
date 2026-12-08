@@ -50,22 +50,38 @@ public class SkinAvatarLinkClient implements ClientModInitializer {
 		String legs = "";
 		String boots = "";
 		String hand = "";
+		String offhand = "";
+		String foil = "000000";
 		float hurt = 0f;
 
 		if (inGame) {
-			helmet = itemName(player.getItemBySlot(EquipmentSlot.HEAD));
-			chest = itemName(player.getItemBySlot(EquipmentSlot.CHEST));
-			legs = itemName(player.getItemBySlot(EquipmentSlot.LEGS));
-			boots = itemName(player.getItemBySlot(EquipmentSlot.FEET));
-			hand = itemName(player.getMainHandItem());
+			ItemStack[] stacks = new ItemStack[] {
+					player.getItemBySlot(EquipmentSlot.HEAD),
+					player.getItemBySlot(EquipmentSlot.CHEST),
+					player.getItemBySlot(EquipmentSlot.LEGS),
+					player.getItemBySlot(EquipmentSlot.FEET),
+					player.getMainHandItem(),
+					player.getOffhandItem()
+			};
+			helmet = itemName(stacks[0]);
+			chest = itemName(stacks[1]);
+			legs = itemName(stacks[2]);
+			boots = itemName(stacks[3]);
+			hand = itemName(stacks[4]);
+			offhand = itemName(stacks[5]);
+			StringBuilder bits = new StringBuilder();
+			for (ItemStack stack : stacks) {
+				bits.append(!stack.isEmpty() && stack.hasFoil() ? '1' : '0');
+			}
+			foil = bits.toString();
 			if (player.hurtDuration > 0 && player.hurtTime > 0) {
 				hurt = Math.min(1f, (float) player.hurtTime / (float) player.hurtDuration);
 			}
 		}
 
 		String body = String.format(Locale.ROOT,
-				"\"in_game\":%b,\"helmet\":\"%s\",\"chest\":\"%s\",\"legs\":\"%s\",\"boots\":\"%s\",\"hand\":\"%s\",\"hurt\":%.2f",
-				inGame, helmet, chest, legs, boots, hand, hurt);
+				"\"in_game\":%b,\"helmet\":\"%s\",\"chest\":\"%s\",\"legs\":\"%s\",\"boots\":\"%s\",\"hand\":\"%s\",\"offhand\":\"%s\",\"foil\":\"%s\",\"hurt\":%.2f",
+				inGame, helmet, chest, legs, boots, hand, offhand, foil, hurt);
 
 		long now = System.currentTimeMillis();
 		if (body.equals(lastBody) && now - lastWrite < 1000L) {
